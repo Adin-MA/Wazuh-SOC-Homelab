@@ -5,26 +5,30 @@ A hands-on SIEM laboratory built with Wazuh for centralized log monitoring, cust
 
 ## Objective
 To build a hands-on SIEM lab environment for:
-- Log collection and centralized monitoring
-- Custom security event detection
-- Active response automation
-- Attack simulation and analysis
-- Linux auditing with Auditd
+- Log collection and centralized security monitoring
+- Custom security event detection and analysis
+- Auditd event aggregation, filtering, and normalization
+- Automated incident response
+- Attack simulation and security event investigation
+- Linux system auditing and activity monitoring
 
 ---
 
 ## Architecture
-This project follows a centralized SIEM architecture where Wazuh collects logs from monitored Linux endpoints, analyzes security events using built-in and custom detection rules, executes automated active responses, and sends real-time alerts through Telegram for incident monitoring.
 
-![Wazuh Architecture](Assets/Architecture/Architecture.png)
+This project follows a centralized SIEM architecture using Wazuh to collect and analyze security events from monitored Linux endpoints. It integrates a custom Python-based Auditd Event Normalizer to aggregate, filter, and enrich Linux audit records into structured JSON for SIEM ingestion. Wazuh processes incoming events using built-in and custom detection rules, triggers automated active responses, and delivers real-time security alerts through Telegram for incident monitoring.
+
+<div align="center">
+  <img src="Assets/Architecture/Architecture-v2.png" alt="Wazuh Architecture" width="800">
+</div>
 
 ---
 
 ## Security Response Flow
 ``` bash
 Attack Simulation
-→ Endpoint
-→ Wazuh Agent
+→ Monitored Endpoint
+→ Log Collection
 → Wazuh Manager
 → Detection Engine
 → Alert Generation
@@ -57,19 +61,29 @@ Attack Simulation
 | Firewall Configuration Changes | ⏳ | Coming Soon |
 | Audit Configuration Changes | ⏳ | Coming Soon |
 
+---
+
 ## Detection Features
+
 | Feature | Status | Description |
 |---------|:------:|-------------|
 | Threshold-based Detection | ✅ | Detect repeated security events within a defined time window |
 | Custom Wazuh Rules | ✅ | Custom detection logic for Linux security events |
 | Active Response | ✅ | Automatic IP blocking using Wazuh |
 | Telegram Notifications | ✅ | Real-time alert delivery |
-| Auditd Integration | ✅ | Linux auditing for privileged activity |
-| Auditd Event Filtering | 🚧 | Filter and normalize relevant Auditd events |
+| Auditd Integration | ✅ | Integrates Linux Auditd event collection with Wazuh |
+| Auditd Event Normalization | ✅ | Process and normalize relevant Auditd events into structured JSON |
 | MITRE ATT&CK Mapping | ⏳ | Map custom detection rules to relevant MITRE ATT&CK techniques |
 | Event Correlation | ⏳ | Correlate multiple security events into a single activity or incident |
 | Threat Scoring Engine | ⏳ | Assign risk scores based on correlated security activities |
 | Risk-Based Response | ⏳ | Trigger automated responses based on accumulated risk scores |
+
+### External Components
+
+| Component | Purpose | Repository |
+|-----------|---------|------------|
+| Auditd Event Normalizer | Aggregates, filters, and normalizes Linux Auditd records into structured JSON for SIEM ingestion | [GitHub Repository](https://github.com/Adin-MA/Auditd-Event-Normalizer) |
+| Session Risk Engine | Performs session-based behavioral analysis and risk scoring | Coming Soon |
 
 ---
 
@@ -77,8 +91,9 @@ Attack Simulation
 | Item | Value | Description |
 |------|------:|-------------|
 | Custom Wazuh Rules | 13 | Custom detection rules developed for the lab |
-| Log Sources | 3 | Journald, `/var/log/auth.log`, and Auditd logs |
+| Log Sources | 3 | Journald, `/var/log/auth.log`, and normalized Auditd events |
 | Detection Scenarios | 3 | SSH brute-force, root activity, and privilege escalation detection |
+| Auditd Processing | Python | Custom Auditd Event Normalizer for event aggregation, filtering, and enrichment |
 | Active Response | IP Blocking | Automatic IP blocking using Wazuh Active Response |
 | Automation | Python | Custom integration and automation scripts |
 | Event Correlation | Planned | Context-aware correlation of normalized security events |
@@ -99,39 +114,41 @@ Attack Simulation
 ---
 
 ## Current Status
-Current Version: **v3.0** (Privilege Escalation Detection & Auditd Integration)
+Current Version: **v4.0** (Auditd Event Normalization)
 
 **Highlights**
-- Privilege Escalation Detection
-- Initial Auditd Integration
-- 13 Custom Wazuh Rules
-- Repository Structure and Documentation Improvements
+- Custom Python-based Auditd Event Normalizer
+- Auditd Event Aggregation, Filtering & Enrichment
+- Structured JSON Output for SIEM Integration
+- Raw Auditd Log Retention for Forensic Investigation
 
 ---
 
-## What's New in v3.0
-- Added privilege escalation detection using custom Wazuh rules.
-- Integrated Auditd as an additional Linux audit log source.
-- Expanded detection capabilities for privileged activity monitoring.
-- Improved detection logic for Linux security events.
-- Reorganized the repository structure and documentation.
-  
+## What's New in v4.0
+- Developed a custom Python-based Auditd Event Normalizer.
+- Implemented Auditd event aggregation, filtering, and enrichment.
+- Added structured JSON output for SIEM ingestion and analysis.
+- Improved Auditd integration with Wazuh.
+- Retained raw Auditd logs for forensic investigation.
+
 ---
 
 ## In Progress
-- Auditd event filtering and normalization
+- Account Management Detection
 - File Integrity Monitoring (FIM)
-- Additional detection scenario validation
+- Persistence Detection
+- Firewall Configuration Change Detection
+- Audit Configuration Change Detection
+- Additional Detection Scenario Development and Validation
 
 ---
 
 ## Future Improvements
-- MITRE ATT&CK mapping for custom detection rules
-- Context-aware event correlation
-- SQLite-based threat scoring engine
-- Risk-based automated response
-- Log visualization with OpenSearch Dashboards
-- Enhanced threat hunting capabilities
+- MITRE ATT&CK mapping for custom detection rules.
+- Context-aware event correlation.
+- Session Risk Engine with SQLite-based behavioral scoring.
+- Risk-based automated response.
+- Enhanced threat hunting capabilities.
   
 ---
 
@@ -141,14 +158,13 @@ Current Version: **v3.0** (Privilege Escalation Detection & Auditd Integration)
 |---------|-------|:------:|
 | v1.x | Wazuh deployment, basic monitoring, SSH brute-force detection, and Active Response | ✅ |
 | v2.x | Telegram notification integration and Root Activity monitoring | ✅ |
-| v3.0 | Privilege Escalation detection and Auditd integration | ✅ |
-| v4.0 | Auditd event filtering and normalization | 🚧 |
-| v5.0 | Account Management and File Integrity Monitoring (FIM) | ⏳ |
-| v5.1 | Persistence, Firewall, and Audit Configuration Detection | ⏳ |
-| v5.2 | MITRE ATT&CK mapping for custom detection rules | ⏳ |
-| v6.0 | Context-aware Event Correlation and Threat Scoring Engine | ⏳ |
-| v6.1 | Risk-Based Alerting and Automated Response | ⏳ |
-| v7.0 | End-to-end integration, validation, and final documentation | ⏳ |
+| v3.x | Privilege Escalation detection and Auditd integration | ✅ |
+| v4.x | Auditd event filtering and normalization | ✅ |
+| v5.x | Complete Remaining Security Detection Scenarios | 🚧 |
+| v6.x | MITRE ATT&CK mapping for custom detection rules | ⏳ |
+| v7.0 | Context-aware Event Correlation and Threat Scoring Engine | ⏳ |
+| v7.1 | Risk-Based Alerting and Automated Response | ⏳ |
+| v8.0 | End-to-end integration, validation, and final documentation | ⏳ |
 
 ---
 
