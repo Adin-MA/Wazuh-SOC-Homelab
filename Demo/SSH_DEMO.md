@@ -51,21 +51,21 @@ A short demonstration of the complete detection and automated response workflow.
   <tr>
     <td align="center">
       <b>Windows Host</b><br>
-      <img src="Assets/Demo/SSH-Evidence/GIF/Terminal.gif" width="100%">
+      <img src="../Assets/Demo/SSH-Evidence/GIF/Terminal.gif" width="100%">
     </td>
     <td align="center">
       <b>Wazuh Manager</b><br>
-      <img src="Assets/Demo/SSH-Evidence/GIF/Debian.gif" width="100%">
+      <img src="../Assets/Demo/SSH-Evidence/GIF/Debian.gif" width="100%">
     </td>
   </tr>
   <tr>
     <td align="center">
       <b>Telegram Alert</b><br>
-      <img src="Assets/Demo/SSH-Evidence/GIF/Telegram.gif" width="100%">
+      <img src="../Assets/Demo/SSH-Evidence/GIF/Telegram.gif" width="100%">
     </td>
     <td align="center">
       <b>Ubuntu Firewall</b><br>
-      <img src="Assets/Demo/SSH-Evidence/GIF/Ubuntu.gif" width="100%">
+      <img src="../Assets/Demo/SSH-Evidence/GIF/Ubuntu.gif" width="100%">
     </td>
   </tr>
 </table>
