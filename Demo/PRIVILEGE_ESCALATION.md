@@ -49,6 +49,22 @@ After a privileged shell execution was detected:
 
 ---
 
+## Demonstration
+
+A short demonstration of the complete detection and automated response workflow.
+
+### 1. Ubuntu Endpoint
+<img src="../Assets/Demo/Privilege-Escalation/GIF/Ubuntu.gif" width="100%">
+
+### 2. Wazuh Manager
+<img src="../Assets/Demo/SSH-Evidence/GIF/Debian.gif" width="100%">
+
+### 3. Telegram Alert
+<img src="../Assets/Demo/SSH-Evidence/GIF/Telegram.gif" width="100%">
+
+
+---
+
 ## Evidence
 ### 1. Wazuh Alert (`alerts.log`)
 Security alerts generated after privileged shell execution.
