@@ -92,3 +92,44 @@
   </rule>
 
 </group>
+
+<group name="auditd,account_management,">
+
+  <rule id="100400" level="11"> 
+    <field name="activity.action">user_created</field>
+    <description>Auditd: User Account Creation - Shadow File Modification</description>
+    <group>auditd,account_management,account_creation,</group>
+  </rule>
+  
+  <rule id="100401" level="11">
+    <field name="activity.action">user_deleted</field>
+    <description>Auditd: User Account Deletion</description>
+    <group>auditd,account_management,account_deletion,</group>
+  </rule>
+
+  <rule id="100402" level="11"> 
+    <field name="activity.action">group_created</field>
+    <description>Auditd: User Account Creation - Shadow File Modification</description>
+    <group>auditd,account_management,account_creation,</group>
+  </rule>
+  
+  <rule id="100403" level="11">
+    <field name="activity.action">group_deleted</field>
+    <description>Auditd: User Account Deletion</description>
+    <group>auditd,account_management,account_deletion,</group>
+  </rule>
+
+  <rule id="100404" level="0">
+    <match>file_replacement_or_rename</match>
+    <description>Auditd: Account Database Replacement</description>
+  </rule>
+
+  <rule id="100405" level="11">
+    <if_sid>100404</if_sid>
+    <match>usermod -aG</match>
+    <description>Auditd: Group Membership Modification</description>
+    <group>auditd,account_management,group_membership,</group>
+  </rule>
+
+</group>
+
