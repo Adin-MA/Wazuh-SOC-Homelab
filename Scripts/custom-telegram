@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 
+import re
 import sys
 import json
 import requests
@@ -91,6 +92,77 @@ elif "escalation" in groups:
     msg += f"*PWD           :* {pwd}\n"
 
     chat_id = "YOUR_GROUP_PRIVILEGE_ESCALATION_CHAT_ID_BOT"
+
+elif "account_management" in groups:
+    data = alert_json.get('data', {})
+
+    try:
+        full_log = json.loads(alert_json.get('full_log', '{}'))
+    except (json.JSONDecodeError, TypeError):
+        full_log = {}
+
+    activity = (
+        data.get('activity')
+        or full_log.get('activity')
+        or {}
+    )
+
+    raw_msg = (
+        data.get('msg')
+        or full_log.get('msg')
+        or ''
+    )
+
+    def get_field(name):
+        value = (
+            data.get(name)
+            or full_log.get(name)
+            or alert_json.get(name)
+        )
+
+        if value is not None and value != '':
+            return str(value)
+
+        match = re.search(
+            rf'\b{re.escape(name)}="([^"]*)"|\b{re.escape(name)}=([^\s"]+)',
+            raw_msg
+        )
+
+        if match:
+            return match.group(1) or match.group(2)
+
+        return 'Unknown'
+
+    account = get_field('acct')
+
+    if account == 'Unknown':
+        account = get_field('grp')
+
+    action = (
+        activity.get('action')
+        or 'Unknown'
+    )
+
+    actor = (
+        full_log.get('AUID')
+        or data.get('AUID')
+        or alert_json.get('AUID')
+        or get_field('auid')
+    )
+
+    process = get_field('exe')
+    terminal = get_field('terminal')
+    result = get_field('res')
+
+    msg = f"Account Management Wazuh Alert (Level {alert_level})\n\n"
+    msg += f"Account      : {account}\n"
+    msg += f"Action       : {action}\n"
+    msg += f"Actor        : {actor}\n"
+    msg += f"Process      : {process}\n"
+    msg += f"Terminal     : {terminal}\n"
+    msg += f"Result       : {result}\n"
+
+    chat_id = "YOUR_ACCOUNT_MANAGEMENT_CHAT_ID_BOT"
 
 else:
     sys.exit(0)
