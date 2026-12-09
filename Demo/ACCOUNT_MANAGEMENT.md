@@ -101,6 +101,14 @@ The following alerts demonstrate the detection of account and group management a
  <img src="../Assets/Demo/Account-Management/Wazuh-Alert/Group-Membership-Modification.png" width="1000"/>
 </p>
 
+<p align="left">
+ <img src="../Assets/Demo/Account-Management/Wazuh-Alert/Group-Membership-Modification1.png" width="1000"/>
+</p>
+
+<p align="left">
+ <img src="../Assets/Demo/Account-Management/Wazuh-Alert/Group-Membership-Modification2.png" width="1000"/>
+</p>
+
 ### 2. Telegram Alert Notifications
 
 Telegram notifications generated after the custom Wazuh rules detected account and group management activities.
@@ -111,6 +119,4 @@ Telegram notifications generated after the custom Wazuh rules detected account a
  <img src="../Assets/Demo/Account-Management/Telegram-Alert/Group-Creation.png" width="300"/>
  <img src="../Assets/Demo/Account-Management/Telegram-Alert/Group-Deletion.png" width="300"/>
  <img src="../Assets/Demo/Account-Management/Telegram-Alert/Group-Membership-Modification.png" width="300"/>
- <img src="../Assets/Demo/Account-Management/Telegram-Alert/Group-Membership-Modification1.png" width="300"/>
- <img src="../Assets/Demo/Account-Management/Telegram-Alert/Group-Membership-Modification2.png" width="300"/>
 </p>
