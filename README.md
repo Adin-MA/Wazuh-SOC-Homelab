@@ -52,11 +52,11 @@ Attack Simulation
 
 | Scenario | Status | Demo |
 |-----------|---------|---------|
-| SSH Brute Force | ✅ | [`SSH Brute Force Demo`](/Demo/SSH_DEMO.md) |
-| Root Activity | ✅ | [`Root Activity Demo`](/Demo/ROOT_ACTIVITY.md) |
-| Privilege Escalation | ✅ | [`Privilege Escalation Demo`](/Demo/PRIVILEGE_ESCALATION.md) |
-| Account Management | 🚧 | Coming Soon |
-| File Integrity Monitoring | ⏳ | Coming Soon |
+| SSH Brute Force | ✅ | [`SSH Brute Force Demo`](./Demo/SSH_DEMO.md) |
+| Root Activity | ✅ | [`Root Activity Demo`](./Demo/ROOT_ACTIVITY.md) |
+| Privilege Escalation | ✅ | [`Privilege Escalation Demo`](./Demo/PRIVILEGE_ESCALATION.md) |
+| Account Management | ✅ | [`Account Management Demo`](./Demo/ACCOUNT_MANAGEMENT.md) |
+| File Integrity Monitoring | 🚧 | Coming Soon |
 | Persistence Detection | ⏳ | Coming Soon |
 | Firewall Configuration Changes | ⏳ | Coming Soon |
 | Audit Configuration Changes | ⏳ | Coming Soon |
@@ -90,9 +90,9 @@ Attack Simulation
 ## Project Overview
 | Item | Value | Description |
 |------|------:|-------------|
-| Custom Wazuh Rules | 13 | Custom detection rules developed for the lab |
+| Custom Wazuh Rules | 19 | Custom detection rules developed for the lab |
 | Log Sources | 3 | Journald, `/var/log/auth.log`, and normalized Auditd events |
-| Detection Scenarios | 3 | SSH brute-force, root activity, and privilege escalation detection |
+| Detection Scenarios | 4 | SSH brute-force, root activity, privilege escalation detection, and account management |
 | Auditd Processing | Python | Custom Auditd Event Normalizer for event aggregation, filtering, and enrichment |
 | Active Response | IP Blocking | Automatic IP blocking using Wazuh Active Response |
 | Automation | Python | Custom integration and automation scripts |
@@ -114,27 +114,29 @@ Attack Simulation
 ---
 
 ## Current Status
-Current Version: **v4.0** (Auditd Event Normalization)
+Current Version: **v5.0** (Account Management Detection)
 
 **Highlights**
 - Custom Python-based Auditd Event Normalizer
 - Auditd Event Aggregation, Filtering & Enrichment
 - Structured JSON Output for SIEM Integration
 - Raw Auditd Log Retention for Forensic Investigation
+- Custom Account and Group Management Detection Rules
+- Expanded Linux Account Management Monitoring Coverage
 
 ---
 
-## What's New in v4.0
-- Developed a custom Python-based Auditd Event Normalizer.
-- Implemented Auditd event aggregation, filtering, and enrichment.
-- Added structured JSON output for SIEM ingestion and analysis.
-- Improved Auditd integration with Wazuh.
-- Retained raw Auditd logs for forensic investigation.
+## What's New in v5.0
+- Added a new Account Management detection scenario.
+- Implemented detection for user account creation and deletion.
+- Added detection for group creation and deletion.
+- Implemented group membership modification detection.
+- Expanded Linux account management monitoring through Auditd integration.
+- Added detection evidence and scenario documentation.
 
 ---
 
 ## In Progress
-- Account Management Detection
 - File Integrity Monitoring (FIM)
 - Persistence Detection
 - Firewall Configuration Change Detection
