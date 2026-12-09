@@ -114,9 +114,9 @@ The following alerts demonstrate the detection of account and group management a
 Telegram notifications generated after the custom Wazuh rules detected account and group management activities.
 
 <p align="left">
- <img src="../Assets/Demo/Account-Management/Telegram-Alert/User-Creation.png" width="300"/>
- <img src="../Assets/Demo/Account-Management/Telegram-Alert/User-Deletion.png" width="300"/>
- <img src="../Assets/Demo/Account-Management/Telegram-Alert/Group-Creation.png" width="300"/>
- <img src="../Assets/Demo/Account-Management/Telegram-Alert/Group-Deletion.png" width="300"/>
- <img src="../Assets/Demo/Account-Management/Telegram-Alert/Group-Membership-Modification.png" width="300"/>
+ <img src="../Assets/Demo/Account-Management/Telegram-Alert/User-Creation.png" width="300" height="500"/>
+ <img src="../Assets/Demo/Account-Management/Telegram-Alert/User-Deletion.png" width="300" height="500"/>
+ <img src="../Assets/Demo/Account-Management/Telegram-Alert/Group-Creation.png" width="300" height="500"/>
+ <img src="../Assets/Demo/Account-Management/Telegram-Alert/Group-Deletion.png" width="300" height="500"/>
+ <img src="../Assets/Demo/Account-Management/Telegram-Alert/Group-Membership-Modification.png" width="300" height="500"/>
 </p>
