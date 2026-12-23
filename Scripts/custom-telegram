@@ -154,14 +154,30 @@ elif "account_management" in groups:
     terminal = get_field('terminal')
     result = get_field('res')
 
-    msg = f"Account Management Wazuh Alert (Level {alert_level})\n\n"
-    msg += f"Account      : {account}\n"
-    msg += f"Action       : {action}\n"
-    msg += f"Actor        : {actor}\n"
-    msg += f"Process      : {process}\n"
-    msg += f"Terminal     : {terminal}\n"
-    msg += f"Result       : {result}\n"
+    if "useradd" in process:
+        if "user_created" not in action:
+            sys.exit(0)
+        
+    elif "userdel" in process:
+       if "user_deleted" not in action:
+            sys.exit(0)
+        
+    elif "groupadd" in process:
+        if "group_created" not in action:
+            sys.exit(0)
+        
+    elif "groupdel" in process:
+        if "group_deleted" not in action:
+            sys.exit(0)
 
+    msg = f"Account Management Wazuh Alert (Level {alert_level})\n\n"
+    msg += f"Account     : {account}\n"
+    msg += f"Action        : {action}\n"
+    msg += f"Actor          : {actor}\n"
+    msg += f"Process     : {process}\n"
+    msg += f"Terminal    : {terminal}\n"
+    msg += f"Result        : {result}\n"
+    
     chat_id = "YOUR_ACCOUNT_MANAGEMENT_CHAT_ID_BOT"
 
 else:
