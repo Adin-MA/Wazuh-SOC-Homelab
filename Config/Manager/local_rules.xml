@@ -97,7 +97,7 @@
 
   <rule id="100400" level="11"> 
     <field name="activity.action">user_created</field>
-    <description>Auditd: User Account Creation - Shadow File Modification</description>
+    <description>Auditd: User Account Creation</description>
     <group>auditd,account_management,account_creation,</group>
   </rule>
   
@@ -109,13 +109,13 @@
 
   <rule id="100402" level="11"> 
     <field name="activity.action">group_created</field>
-    <description>Auditd: User Account Creation - Shadow File Modification</description>
+    <description>Auditd: Group Account Creation</description>
     <group>auditd,account_management,account_creation,</group>
   </rule>
   
   <rule id="100403" level="11">
     <field name="activity.action">group_deleted</field>
-    <description>Auditd: User Account Deletion</description>
+    <description>Auditd: Group Account Deletion</description>
     <group>auditd,account_management,account_deletion,</group>
   </rule>
 
