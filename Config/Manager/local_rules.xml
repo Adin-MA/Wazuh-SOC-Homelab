@@ -124,7 +124,7 @@
     <description>Auditd: Account Database Replacement</description>
   </rule>
 
-  <rule id="100405" level="11">
+  <rule id="100405" level="12">
     <if_sid>100404</if_sid>
     <match>usermod -aG</match>
     <description>Auditd: Group Membership Modification</description>
